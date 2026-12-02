@@ -3,12 +3,13 @@
     "name": "Drivemby 工具箱",
     "description": "联动 Drivemby：MoviePilot 整理完成后延迟防抖触发增量刷新，并接收 Drivemby 入库 Webhook 推送至 MP 消息渠道。",
     "labels": "媒体库,Drivemby,通知",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "icon": "Moviepilot_A.png",
     "author": "akvsdk",
     "level": 1,
     "system_version": ">=3.0.0",
     "history": {
+      "v1.0.1": "优化入库推送文案：自动将 UTC 时间转换为本地时间，并将 library.new 替换为中文「新入库」避免 Telegram 误识别为域名链接。",
       "v1.0.0": "首版发布：支持整理完成延迟防抖刷新 Drivemby、接收 Drivemby 入库 Webhook 转发至 MP Bot、远程手动刷新命令及执行历史页面。"
     },
     "plugin_readme": "https://raw.githubusercontent.com/akvsdk/Scripting/main/plugins.v3/drivembytool/README.md"

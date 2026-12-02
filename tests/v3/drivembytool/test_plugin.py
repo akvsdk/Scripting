@@ -254,6 +254,9 @@ class TestDrivembyTool(unittest.TestCase):
         msg = self.plugin.posted_messages[0]
         self.assertEqual(msg["title"], "新入库：剧名 S01E03")
         self.assertIn("《剧名》第 1 季第 3 集已加入片库", msg["text"])
+        self.assertIn("来源：Drivemby · 新入库", msg["text"])
+        self.assertNotIn("library.new", msg["text"])
+        self.assertNotIn("T08:00:00", msg["text"])
         self.assertIn("https://www.themoviedb.org/tv/12345", msg["text"])
         self.assertEqual(msg["userid"], "u_001")
 

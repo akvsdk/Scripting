@@ -38,7 +38,7 @@ class DrivembyTool(_PluginBase):
         "转发到 MoviePilot 消息渠道。"
     )
     plugin_icon = "Moviepilot_A.png"
-    plugin_version = "1.0.0"
+    plugin_version = "1.0.1"
     plugin_author = "akvsdk"
     author_url = "https://github.com/akvsdk/Scripting"
     plugin_config_prefix = "drivembytool_"
@@ -736,14 +736,39 @@ class DrivembyTool(_PluginBase):
         elif target_label:
             lines.append(f"《{target_label}》已入库")
 
-        lines.append(f"来源：{server_name} ({event_name})")
+        lines.append(f"来源：{server_name} · {cls._format_event_label(event_name)}")
         if tmdb_id:
             tmdb_kind = "tv" if item_type == "Episode" else "movie"
             lines.append(f"TMDB：https://www.themoviedb.org/{tmdb_kind}/{tmdb_id}")
         if date_str:
-            lines.append(f"时间：{date_str}")
+            lines.append(f"时间：{cls._format_iso_time(date_str)}")
 
         return title, "\n".join(lines), target_label
+
+    @staticmethod
+    def _format_event_label(event_name: str) -> str:
+        mapping = {
+            "library.new": "新入库",
+            "library.updated": "片库更新",
+            "test": "测试通知",
+            "webhook.test": "测试通知",
+        }
+        key = event_name.strip().lower()
+        return mapping.get(key, event_name.replace(".", " / "))
+
+    @staticmethod
+    def _format_iso_time(date_str: str) -> str:
+        raw = date_str.strip()
+        if not raw:
+            return ""
+        try:
+            normalized = raw[:-1] + "+00:00" if raw.endswith("Z") else raw
+            dt = datetime.fromisoformat(normalized)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone().strftime("%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            return raw
 
     @classmethod
     def _extract_target_path(cls, event_data: dict[str, Any]) -> str:

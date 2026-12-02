@@ -1,0 +1,47 @@
+# Drivemby category.yaml
+# 参考主流公益服（ChilledMelon）分类体系：垂直品类优先 + 地区托底
+# cover 指定 HTTPS 图片链接或 builtin:内置封面名称。
+# 同一条件多个值以逗号分隔；! 排除该值；分类按顺序首个命中。
+
+movie:
+  动画电影:
+    genre_ids: "16"
+    cover: builtin:category-7-movies
+  纪录影片:
+    genre_ids: "99"
+    cover: builtin:category-2-movies
+  华语电影:
+    production_countries: CN,HK,TW
+    cover: builtin:category-1-movies
+  外语电影:
+    cover: builtin:category-3-movies
+
+tv:
+  日本动漫:
+    genre_ids: "16"
+    origin_country: JP
+    cover: builtin:category-7-movies
+  国产动漫:
+    genre_ids: "16"
+    origin_country: CN,HK,TW
+    cover: builtin:category-6-movies
+  儿童影视:
+    genre_ids: 10762,16
+    cover: builtin:category-8-movies
+  纪录影片:
+    genre_ids: "99"
+    cover: builtin:category-5-movies
+  综艺节目:
+    genre_ids: 10764,10767
+    cover: builtin:category-2-movies
+  国产剧集:
+    origin_country: CN,HK,TW
+    cover: builtin:category-1-movies
+  日韩剧集:
+    origin_country: JP,KR
+    cover: builtin:category-4-movies
+  欧美剧集:
+    origin_country: US,GB,CA,AU,FR,DE,ES,IT,SE,NO,DK,NL,BE,IE,NZ
+    cover: builtin:category-3-movies
+  全球影视:
+    cover: builtin:category-uncategorized-movies
