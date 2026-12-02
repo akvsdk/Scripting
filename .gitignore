@@ -40,3 +40,8 @@ wrangler.local.toml
 .cache/
 tmp/
 *.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/

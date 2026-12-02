@@ -1,6 +1,17 @@
 # Scripting
 
-个人 iOS / Egern 脚本、小组件与 AGY 配额面板集合。
+个人 iOS / Egern 脚本、小组件、AGY 配额面板与 MoviePilot V3 插件集合。
+
+## MoviePilot V3 插件市场
+
+可将本仓库直接加入 MoviePilot V3 的 `PLUGIN_MARKET` 环境变量：
+
+```text
+https://github.com/akvsdk/Scripting
+```
+
+- **Drivemby 工具箱 (`DrivembyTool`)**：[`plugins.v3/drivembytool/README.md`](./plugins.v3/drivembytool/README.md) · [开发设计文档](./docs/drivemby-mp-v3-plugin.md)
+  - MoviePilot 整理完成后按延迟防抖触发 Drivemby 增量刷新，并接收 Drivemby 入库 Webhook 转发至 MP 消息渠道。
 
 ## Egern 小组件
 
